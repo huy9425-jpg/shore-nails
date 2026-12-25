@@ -11,8 +11,8 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="relative bg-brown text-cream/90 border-t-2 border-champagne">
-      <div className="container-lux pt-16 pb-12 sm:pt-20 sm:pb-14">
+    <footer className="relative bg-ink text-ivory/90 border-t-2 border-champagne">
+      <div className="container-lux pt-14 pb-28 sm:pt-18 md:pb-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand Col */}
           <div className="lg:col-span-4">

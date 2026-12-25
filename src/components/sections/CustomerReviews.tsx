@@ -202,8 +202,10 @@ export function CustomerReviews() {
   // Lock body scroll when review modal is open
   useEffect(() => {
     if (!isFormOpen) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !submitting) {
         setIsFormOpen(false);
@@ -211,7 +213,8 @@ export function CustomerReviews() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [isFormOpen, submitting]);
@@ -295,7 +298,7 @@ export function CustomerReviews() {
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="relative bg-ivory py-20 sm:py-28 lg:py-32 border-t border-beige scroll-mt-24 sm:scroll-mt-28 lg:scroll-mt-32"
+      className="relative bg-ivory py-14 sm:py-20 lg:py-24 border-t border-beige scroll-mt-24 sm:scroll-mt-28 lg:scroll-mt-32"
     >
       <div className="container-lux">
         <SectionHeading
@@ -452,7 +455,7 @@ export function CustomerReviews() {
                 type="button"
                 onClick={closeReviewModal}
                 disabled={submitting}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-beige bg-cream text-brown transition-colors hover:border-champagne hover:text-champagne cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-beige bg-cream text-brown transition-colors hover:border-accent hover:text-accent cursor-pointer"
                 aria-label="Close review form"
               >
                 <X className="h-5 w-5" />

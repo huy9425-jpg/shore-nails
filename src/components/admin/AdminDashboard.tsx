@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowLeft,
+  Camera,
   Check,
   Clock,
   EyeOff,
@@ -34,6 +35,7 @@ import type {
 import { Logo } from "@/components/ui/Logo";
 import { GalleryManager } from "@/components/admin/GalleryManager";
 import { PricingManager } from "@/components/admin/PricingManager";
+import { CustomerPhotosManager } from "@/components/admin/CustomerPhotosManager";
 
 type FilterTab = "all" | "pending" | "approved" | "rejected" | "hidden";
 
@@ -120,7 +122,7 @@ export function AdminDashboard() {
   const [loadingReviews, setLoadingReviews] = useState<boolean>(false);
   const [dashboardError, setDashboardError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
-  const [adminSection, setAdminSection] = useState<"reviews" | "gallery" | "pricing">("reviews");
+  const [adminSection, setAdminSection] = useState<"reviews" | "gallery" | "customer-photos" | "pricing">("reviews");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<AdminReview | null>(null);
   const [realtimeConnected, setRealtimeConnected] = useState<boolean>(false);
@@ -575,6 +577,19 @@ export function AdminDashboard() {
 
               <button
                 type="button"
+                onClick={() => setAdminSection("customer-photos")}
+                className={`inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
+                  adminSection === "customer-photos"
+                    ? "bg-brown text-cream shadow-xs"
+                    : "border border-beige bg-cream text-brown hover:border-champagne hover:text-champagne"
+                }`}
+              >
+                <Camera className="h-4 w-4" />
+                <span>Customer Photos</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setAdminSection("pricing")}
                 className={`inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
                   adminSection === "pricing"
@@ -589,6 +604,8 @@ export function AdminDashboard() {
 
             {adminSection === "gallery" ? (
               <GalleryManager sessionToken={sessionToken!} />
+            ) : adminSection === "customer-photos" ? (
+              <CustomerPhotosManager sessionToken={sessionToken!} />
             ) : adminSection === "pricing" ? (
               <PricingManager sessionToken={sessionToken!} />
             ) : (

@@ -45,11 +45,13 @@ export function getSalonOpenState(now: Date = new Date()): SalonOpenState {
 
 interface OpenStatusBadgeProps {
   variant?: "light" | "dark";
+  prefixLabel?: string;
   className?: string;
 }
 
 export function OpenStatusBadge({
   variant = "light",
+  prefixLabel,
   className = "",
 }: OpenStatusBadgeProps) {
   const [state, setState] = useState<SalonOpenState | null>(null);
@@ -64,14 +66,14 @@ export function OpenStatusBadge({
   if (!state) {
     return (
       <span
-        className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.75rem] font-semibold tracking-[0.14em] uppercase ${
+        className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.74rem] font-semibold tracking-[0.14em] uppercase ${
           variant === "dark"
             ? "border border-cream/20 bg-cream/10 text-cream/80"
-            : "border border-beige bg-sand/50 text-taupe"
+            : "border border-beige bg-sand/80 text-taupe"
         } ${className}`}
       >
         <span className="h-2 w-2 rounded-full bg-champagne" aria-hidden="true" />
-        <span>Open 7 Days</span>
+        <span>{prefixLabel ? `${prefixLabel} • Open 7 Days` : "Open 7 Days"}</span>
       </span>
     );
   }
@@ -82,14 +84,14 @@ export function OpenStatusBadge({
     <span
       aria-live="polite"
       title={`Current status in Northfield, NJ (${siteConfig.contact.timezone}): ${state.statusText}`}
-      className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.75rem] font-semibold tracking-[0.14em] uppercase ${
+      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.74rem] font-semibold tracking-[0.14em] uppercase ${
         state.isOpen
           ? isDark
             ? "border border-emerald-400/35 bg-emerald-950/50 text-emerald-200"
-            : "border border-emerald-700/25 bg-emerald-50/90 text-emerald-900"
+            : "border border-emerald-700/20 bg-ivory/95 text-ink shadow-2xs"
           : isDark
             ? "border border-cream/25 bg-cream/10 text-cream/85"
-            : "border border-beige-dark bg-sand/70 text-taupe"
+            : "border border-beige bg-ivory/95 text-taupe shadow-2xs"
       } ${className}`}
     >
       <span
@@ -99,10 +101,12 @@ export function OpenStatusBadge({
             ? "bg-emerald-600 animate-pulse"
             : isDark
               ? "bg-cream/60"
-              : "bg-taupe"
+              : "bg-taupe-light"
         }`}
       />
-      <span>{state.statusText}</span>
+      <span>
+        {prefixLabel ? `${prefixLabel} • ${state.statusText}` : state.statusText}
+      </span>
     </span>
   );
 }

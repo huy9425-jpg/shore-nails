@@ -111,16 +111,16 @@ export async function GET() {
     });
   } catch (err) {
     console.error("[GET /api/reviews] Error loading approved reviews:", err);
-    return NextResponse.json(
-      {
-        configured: true,
-        reviews: [],
-        totalApproved: 0,
-        averageRating: 0,
-        error: "Unable to load customer reviews at this time.",
-      },
-      { status: 500 },
-    );
+    const safeFallback: PublicReviewsResponse = {
+      configured: false,
+      reviews: [],
+      totalApproved: 0,
+      averageRating: 0,
+    };
+    return NextResponse.json(safeFallback, {
+      status: 200,
+      headers: { "Cache-Control": "no-store, max-age=0" },
+    });
   }
 }
 

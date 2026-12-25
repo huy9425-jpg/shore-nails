@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { images } from "@/config/images";
 import "./globals.css";
@@ -12,9 +12,10 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const jost = Jost({
-  variable: "--font-jost",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EEE9E2",
+  themeColor: "#FAF8F5",
   width: "device-width",
   initialScale: 1,
 };
@@ -92,16 +93,21 @@ const jsonLd = {
         "Wednesday",
         "Thursday",
         "Friday",
-        "Saturday",
       ],
-      opens: "08:00",
-      closes: "20:00",
+      opens: "09:00",
+      closes: "19:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday"],
+      opens: "09:00",
+      closes: "18:00",
     },
     {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Sunday"],
-      opens: "08:00",
-      closes: "18:00",
+      opens: "10:00",
+      closes: "17:00",
     },
   ],
   sameAs: [
@@ -113,7 +119,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${plusJakarta.variable}`}>
       <head>
         <script
           type="application/ld+json"

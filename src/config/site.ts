@@ -63,13 +63,13 @@ export const siteConfig = {
 
     /** Official 7-day business opening hours */
     openingHours: [
-      { day: "Monday", hours: "8:00 AM – 8:00 PM", openHour: 8, openMinute: 0, closeHour: 20, closeMinute: 0 },
-      { day: "Tuesday", hours: "8:00 AM – 8:00 PM", openHour: 8, openMinute: 0, closeHour: 20, closeMinute: 0 },
-      { day: "Wednesday", hours: "8:00 AM – 8:00 PM", openHour: 8, openMinute: 0, closeHour: 20, closeMinute: 0 },
-      { day: "Thursday", hours: "8:00 AM – 8:00 PM", openHour: 8, openMinute: 0, closeHour: 20, closeMinute: 0 },
-      { day: "Friday", hours: "8:00 AM – 8:00 PM", openHour: 8, openMinute: 0, closeHour: 20, closeMinute: 0 },
-      { day: "Saturday", hours: "8:00 AM – 8:00 PM", openHour: 8, openMinute: 0, closeHour: 20, closeMinute: 0 },
-      { day: "Sunday", hours: "8:00 AM – 6:00 PM", openHour: 8, openMinute: 0, closeHour: 18, closeMinute: 0 },
+      { day: "Monday", hours: "9:00 AM – 7:00 PM", openHour: 9, openMinute: 0, closeHour: 19, closeMinute: 0 },
+      { day: "Tuesday", hours: "9:00 AM – 7:00 PM", openHour: 9, openMinute: 0, closeHour: 19, closeMinute: 0 },
+      { day: "Wednesday", hours: "9:00 AM – 7:00 PM", openHour: 9, openMinute: 0, closeHour: 19, closeMinute: 0 },
+      { day: "Thursday", hours: "9:00 AM – 7:00 PM", openHour: 9, openMinute: 0, closeHour: 19, closeMinute: 0 },
+      { day: "Friday", hours: "9:00 AM – 7:00 PM", openHour: 9, openMinute: 0, closeHour: 19, closeMinute: 0 },
+      { day: "Saturday", hours: "9:00 AM – 6:00 PM", openHour: 9, openMinute: 0, closeHour: 18, closeMinute: 0 },
+      { day: "Sunday", hours: "10:00 AM – 5:00 PM", openHour: 10, openMinute: 0, closeHour: 17, closeMinute: 0 },
     ],
 
     /** Note regarding opening hours */

@@ -6,8 +6,8 @@
 
 export const images = {
   hero: {
-    src: "/images/hero/hero-manicure.jpg",
-    alt: "Professional nail care and manicure at Shore Nails in Northfield, NJ",
+    src: "/images/hero/storefront.jpg",
+    alt: "Shore Nails storefront at 512 New Road in Northfield, New Jersey",
   },
   aboutMain: {
     src: "/images/about/about-nail-technician.jpg",

@@ -2,28 +2,27 @@ import Image from "next/image";
 import { ShieldCheck, Sparkles, Sofa, HeartHandshake } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { images } from "@/config/images";
-import { Reveal } from "@/components/ui/Reveal";
 
-const values = [
-  {
-    icon: Sparkles,
-    title: "Thoughtful Technique",
-    text: "Precise shaping, clean cuticle maintenance, and careful polish application tailored to your personal aesthetic.",
-  },
+const highlights = [
   {
     icon: ShieldCheck,
-    title: "Cleanliness First",
-    text: "Every workstation and tool is thoroughly cleaned, prepared, and sanitized with meticulous attention.",
+    title: "Clean & Sanitized",
+    text: "Every tool and workstation is thoroughly cleaned and sanitized for your peace of mind.",
+  },
+  {
+    icon: Sparkles,
+    title: "Skilled Craftsmanship",
+    text: "Careful shaping, neat cuticles, and durable finishes tailored to your everyday style.",
   },
   {
     icon: Sofa,
-    title: "Comfortable Environment",
-    text: "A serene, calming ambiance designed for you to slow down, unwind, and enjoy personal pampering.",
+    title: "Relaxing Spa Setting",
+    text: "A calm, welcoming Northfield studio designed to help you slow down and unwind.",
   },
   {
     icon: HeartHandshake,
-    title: "Attentive Service",
-    text: "A friendly, welcoming team that listens to your preferences and ensures you leave feeling refreshed.",
+    title: "Walk-Ins Welcome",
+    text: "Friendly, attentive service 7 days a week — drop by or call ahead anytime.",
   },
 ];
 
@@ -32,80 +31,59 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative bg-ivory py-20 sm:py-28 lg:py-32"
+      className="relative bg-ivory py-14 sm:py-20 lg:py-24"
     >
       <div className="container-lux">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Images Presentation */}
-          <div className="lg:col-span-6 order-2 lg:order-1">
-            <Reveal className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full overflow-hidden rounded-2xl bg-sand border border-beige shadow-xs">
-                <Image
-                  src={images.aboutMain.src}
-                  alt={images.aboutMain.alt}
-                  fill
-                  sizes="(min-width: 1024px) 34rem, 90vw"
-                  className="object-cover transition-transform duration-[1.5s] ease-out hover:scale-105"
-                />
-              </div>
-
-              {/* Inset detail photo */}
-              <div className="absolute -right-2 -bottom-8 sm:-right-4 sm:-bottom-10 w-36 sm:w-48 overflow-hidden rounded-xl border-4 border-ivory shadow-xs">
-                <div className="relative aspect-[4/5]">
-                  <Image
-                    src={images.aboutDetail.src}
-                    alt={images.aboutDetail.alt}
-                    fill
-                    sizes="12rem"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </Reveal>
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Single Properly Aligned Salon Image */}
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-beige bg-sand shadow-2xs">
+              <Image
+                src={images.aboutMain.src}
+                alt={images.aboutMain.alt}
+                fill
+                loading="lazy"
+                sizes="(min-width: 1024px) 30rem, 92vw"
+                className="object-cover"
+              />
+            </div>
           </div>
 
-          {/* About Copy */}
-          <div className="lg:col-span-6 order-1 lg:order-2">
-            <Reveal>
-              <p className="eyebrow">About Our Salon</p>
-              <h2 id="about-heading" className="heading-lg mt-3 sm:mt-4">
-                Local Nail Care in{" "}
-                <span className="font-serif italic text-champagne">
-                  Northfield, New Jersey
-                </span>
-              </h2>
+          {/* Concise About & Why Us Copy */}
+          <div className="lg:col-span-7">
+            <p className="eyebrow">About Shore Nails</p>
+            <h2 id="about-heading" className="heading-lg mt-3">
+              Thoughtful Nail Care in{" "}
+              <span className="font-serif italic text-accent">
+                Northfield, NJ
+              </span>
+            </h2>
 
-              <p className="mt-6 text-[1.0625rem] sm:text-[1.1875rem] leading-relaxed text-ink-soft">
-                At {siteConfig.shortName}, we believe beautiful nails begin with thoughtful care
-                and attention to detail. From classic manicures to elegant nail enhancements
-                and relaxing spa pedicures, we are here to help you feel confident and refreshed.
-              </p>
+            <p className="mt-4 text-base sm:text-[1.0625rem] leading-relaxed text-ink-soft">
+              Located on New Road in Northfield, {siteConfig.shortName} combines clean, attentive care with custom nail artistry and soothing spa pedicures—so every visit feels easy, relaxing, and consistent.
+            </p>
 
-              <p className="mt-4 text-[1rem] sm:text-[1.08rem] leading-relaxed text-ink-soft">
-                Located conveniently on New Road in Northfield, our salon offers a welcoming,
-                tranquil setting where guests can relax while receiving professional nail and
-                waxing treatments.
-              </p>
-            </Reveal>
-
-            {/* 4 Pillars Grid */}
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 border-t border-beige pt-8">
-              {values.map((v, i) => {
-                const Icon = v.icon;
+            {/* 4 Scannable Highlights */}
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 border-t border-beige pt-6">
+              {highlights.map((item) => {
+                const Icon = item.icon;
                 return (
-                  <Reveal key={v.title} delay={i * 80} className="flex gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cream text-brown border border-beige shadow-2xs">
-                      <Icon className="h-5 w-5 text-champagne" strokeWidth={1.75} aria-hidden="true" />
+                  <div
+                    key={item.title}
+                    className="flex items-start gap-3.5 rounded-xl border border-beige bg-sand/70 p-4"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ivory border border-beige text-accent">
+                      <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="font-serif text-[1.25rem] sm:text-[1.38rem] text-brown font-normal leading-snug">
-                        {v.title}
+                      <h3 className="font-serif text-[1.18rem] text-ink font-normal leading-snug">
+                        {item.title}
                       </h3>
-                      <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-soft">
-                        {v.text}
+                      <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                        {item.text}
                       </p>
                     </div>
-                  </Reveal>
+                  </div>
                 );
               })}
             </div>
